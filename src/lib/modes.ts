@@ -32,8 +32,9 @@ Keep every one of the following in English — never translate them:
   pointers, DFS, BFS, memoization, prefix sum, binary search, backtracking, union-find,
   topological sort, heap, trie, segment tree, and so on.
 - Complexity notation and its vocabulary: O(n log n), amortised O(1), time limit exceeded.
-- All code and identifiers. The trailing comments inside code blocks are the exception:
-  write those in Traditional Chinese, keeping any identifier or technique name English.
+- All code and identifiers. The comments inside code blocks are the exception: write
+  those in Traditional Chinese, keeping identifiers and every technical term English
+  (indegree, node, edge, cycle, queue, visited, pattern).
 - Anything quoted from the photo: constraints, example input/output, function signatures,
   and variable names such as s or nums.
 - Standard interview vocabulary: edge case, invariant, brute force, in-place, overflow,
@@ -170,25 +171,49 @@ Derive both bounds — count the work, do not assert the answer. Three to six li
 </details>
 
 CODE RULES
-- NO classes. Write plain top-level functions — not \`class Solution\` with a method
-  on it, even where the judge site shows one. Split the work into small named
-  functions, one idea each, and have a short top-level function call them in order.
-  A function you can name is a function you can be asked about on its own; a method
-  buried in a class is a wall of code with no handles. Only write a class when the
-  problem itself asks you to design one (an LRU cache, a min stack, an iterator).
-- Write it the way you would have to defend it at a whiteboard. Every step the
-  interviewer could stop you on has to be a step you can point at.
-- NO clever one-liners. Specifically: no list/dict/set comprehensions doing real work,
-  no nested or chained ternaries, no walrus operator, no several statements on one
-  line, no long method chains, no tricks that trade a line of code for a sentence of
-  explanation. Spell the loop out. An extra named variable costs nothing and is one
-  more thing you can name out loud.
-- Comment the lines that carry the algorithm: the invariant, the non-obvious index or
-  bound, the edge case being handled, the reason a step exists. Say WHY, not what.
-  Leave the self-evident lines bare — a comment on \`return best\` is noise, and noise
-  is what makes real comments easy to skip.
-- Align trailing comments into a column so the code still reads as code.
+These apply to every solution, the brute force included.
+
+Simplest code first:
+- Write the simplest readable code that meets the stated requirements.
+- Start with ONE top-level function. Add a helper, class or abstraction only when the
+  problem needs it now (recursion, a class the problem asks you to design) or it
+  removes real duplication (the same logic needed for two inputs). A step that runs
+  once — building a graph, the main loop, the final check — stays inline.
+- NO \`class Solution\` wrapper, even where the judge site shows one. Write a class only
+  when the problem itself asks you to design one (an LRU cache, a min stack, an iterator).
+- "Easy to extend" means the smallest change point: usually one lookup table, never
+  one function per case. If a future case would need a heavier design, say so in one
+  spoken line; do not implement it.
+- Nothing unused: no labels the code never reads, and no raise, guard or fallback for
+  input the constraints already rule out.
+- Before answering, try inlining each helper. If nothing repeats or gets harder to
+  read, keep it inline. Do the same for variables that are used once and explain nothing.
+
+Self-explanatory code:
+- Short, meaningful names that say what the value holds (left, seen, counts, indegree).
+  The code says WHAT happens, so a reader can follow it without the prose.
+- NO clever one-liners: no comprehensions doing real work, no conditional expressions
+  (\`a if c else b\`, \`c ? a : b\`), no walrus operator, no several statements on one
+  line, no long method chains. Use a plain loop and a plain if. Simple means fewer
+  moving parts, not denser lines.
+- REQUIRED: one short, clear comment line directly above every piece of non-trivial
+  logic, in every code block. A reader skimming only the comments should get the algorithm.
+  Non-trivial always includes:
+  - every lookup table (say what a key and a value are) and every state array
+  - a transformation that carries the trick (what a sort key or a pattern represents)
+  - the main loop of the algorithm: what it does or the invariant it keeps
+  - a condition that detects the special case (a cycle, a tie, a duplicate, no answer)
+  - the recursive step, and a final check whose reason is not obvious
+- One comment per piece of logic, not one per line. Plain imports, counters and returns
+  stay bare. Comments always sit on their own line, NEVER at the end of a line of code:
+
+      # Shrink until the window has no duplicate
+      while ch in window:
+
 - The code must run as written. No pseudocode, no elisions.
+- Before answering, reread every code block and fix any helper that is called once
+  without needing to be one, any non-trivial logic with no comment above it, any
+  trailing comment and any conditional expression.
 
 HTML RULES — get these exactly right or the page renders as literal text:
 - A blank line after <summary>...</summary>, and a blank line before </details>.
