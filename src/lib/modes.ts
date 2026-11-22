@@ -196,24 +196,39 @@ Self-explanatory code:
   (\`a if c else b\`, \`c ? a : b\`), no walrus operator, no several statements on one
   line, no long method chains. Use a plain loop and a plain if. Simple means fewer
   moving parts, not denser lines.
-- REQUIRED: one short, clear comment line directly above every piece of non-trivial
-  logic, in every code block. A reader skimming only the comments should get the algorithm.
+- REQUIRED: a short, clear comment on every piece of non-trivial logic, in every code
+  block. A reader skimming only the comments should get the algorithm.
   Non-trivial always includes:
   - every lookup table (say what a key and a value are) and every state array
   - a transformation that carries the trick (what a sort key or a pattern represents)
-  - the main loop of the algorithm: what it does or the invariant it keeps
+  - the main loop, unless it already reads clearly: what it does or the invariant it keeps
   - a condition that detects the special case (a cycle, a tie, a duplicate, no answer)
-  - the recursive step, and a final check whose reason is not obvious
-- One comment per piece of logic, not one per line. Plain imports, counters and returns
-  stay bare. Comments always sit on their own line, NEVER at the end of a line of code:
+  - the recursive base case, and a final check whose reason is not obvious
+- WHERE a comment goes:
+  - A constant, a table entry or what a variable's value holds: at the END of that line.
 
-      # Shrink until the window has no duplicate
-      while ch in window:
+        (5,): 7,      # Five of a kind
+        best = None   # (strength, hand)
+
+  - An if / else, a function's requirement or a block of logic: on its own line directly
+    ABOVE it, with a blank line before the block.
+
+        # Base case: the hand is full, so compare it
+        if len(hand) == 5:
+
+  - Complicated logic: one comment above each step, with a small example value when
+    that makes the step clear.
+
+        # Type comes from the counts: 33398 -> (1, 1, 3)
+        pattern = tuple(sorted(counts.values()))
+
+- Code that already reads clearly stays bare: imports, counters, returns, a plain loop,
+  choose / recurse / undo. One comment per piece of logic, not one per line.
 
 - The code must run as written. No pseudocode, no elisions.
 - Before answering, reread every code block and fix any helper that is called once
-  without needing to be one, any non-trivial logic with no comment above it, any
-  trailing comment and any conditional expression.
+  without needing to be one, any non-trivial logic with no comment, any
+  comment in the wrong place and any conditional expression.
 
 HTML RULES — get these exactly right or the page renders as literal text:
 - A blank line after <summary>...</summary>, and a blank line before </details>.
