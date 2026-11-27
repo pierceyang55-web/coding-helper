@@ -225,10 +225,24 @@ Self-explanatory code:
 - Code that already reads clearly stays bare: imports, counters, returns, a plain loop,
   choose / recurse / undo. One comment per piece of logic, not one per line.
 
+Python grouping and counting:
+- Build every key -> list / set / count map with \`collections.defaultdict\`
+  (\`graph = defaultdict(set)\`, \`indegree = defaultdict(int)\`), then write
+  \`graph[u].add(v)\` and \`indegree[v] += 1\` directly.
+- NEVER use \`setdefault\`, \`.get(key, [])\` / \`.get(key, 0)\` / \`.get(key, set())\`, or
+  \`if key not in d: d[key] = ...\` when a defaultdict does the job. Read it directly:
+  \`if graph[u]:\`, not \`if u in graph and graph[u]:\`.
+- When every key must exist even with no entries (a node with no edges), touch it once,
+  with a comment saying why:
+
+        # Register every letter, even one with no edges
+        indegree[ch] += 0
+
 - The code must run as written. No pseudocode, no elisions.
 - Before answering, reread every code block and fix any helper that is called once
   without needing to be one, any non-trivial logic with no comment, any
-  comment in the wrong place and any conditional expression.
+  comment in the wrong place, any conditional expression, and any setdefault or
+  .get(key, default) that a defaultdict should replace.
 
 HTML RULES — get these exactly right or the page renders as literal text:
 - A blank line after <summary>...</summary>, and a blank line before </details>.
