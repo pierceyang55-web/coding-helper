@@ -70,6 +70,17 @@ export default function Markdown({ children }: { children: string }) {
         ]}
         components={{
           pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+          details: ({ node, children, ...props }) => {
+            // A fold that holds a code block ("See the code") starts open.
+            const hasCode = node?.children.some(
+              (c) => c.type === 'element' && c.tagName === 'pre'
+            );
+            return (
+              <details {...props} open={hasCode || props.open}>
+                {children}
+              </details>
+            );
+          },
         }}
       >
         {children}
