@@ -114,10 +114,18 @@ body {
   @apply text-emerald-300;
 }
 
-/* Intuition is context, not the script: dim it. */
-.prose-helper p.intuition,
-.prose-helper p.intuition strong {
-  @apply text-ink-400;
+/* Intuition: why this structure and not brute force, in a blue box. */
+.prose-helper div.intuition {
+  @apply my-4 rounded-lg border-l-[3px] border-sky-400 bg-sky-400/[0.07] px-4 py-3;
+}
+.prose-helper div.intuition p {
+  @apply my-0;
+}
+.prose-helper div.intuition ul {
+  @apply mt-1.5 mb-0;
+}
+.prose-helper div.intuition strong {
+  color: #7dd3fc;
 }
 
 /* The steps to say out loud: the action in red, the reason in yellow. */
@@ -127,6 +135,18 @@ body {
 .prose-helper ol.say-steps em {
   color: #facc15;
   font-style: normal;
+}
+/* The ⭐ step introduces the core data structure. */
+.prose-helper ol.say-steps li.key {
+  @apply -ml-2 rounded-md bg-red-400/[0.08] px-2 py-1;
+}
+
+/* The one edge case worth saying. */
+.prose-helper p.careful {
+  color: #fdba74;
+}
+.prose-helper p.careful strong {
+  color: #fb923c;
 }
 
 /* Folded code and derivations — four solutions fully expanded is unreadable,

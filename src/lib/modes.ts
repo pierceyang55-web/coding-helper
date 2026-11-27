@@ -21,6 +21,13 @@ Translate exactly these structural labels, and nothing else structural:
 - "### Solution N: <name>"  ->  "### 解法 N：<name>"   (the technique's name stays English)
 - "**Intuition**:"          ->  "**直覺**："
 - "**Say it like this:**"   ->  "**面試這樣講：**"
+- "**Where brute force gets stuck:**"  ->  "**暴力解卡在哪：**"
+- "**The question you keep asking:**"  ->  "**一直重複問的問題：**"
+- "**Why <data structure>:**"          ->  "**為什麼是 <data structure>：**"
+- "**Why not something else:**"        ->  "**為什麼不是別的：**"
+- "**The most direct idea:**"          ->  "**最直接的想法：**"
+- "**Careful:**"            ->  "**小心：**"
+- the "because" that starts each step's reason  ->  "因為"
 - "<summary>Why this complexity</summary>"  ->  "<summary>為什麼是這個 complexity</summary>"
 - "<summary>See the code</summary>"         ->  "<summary>看 code</summary>"
 - "Variables:"              ->  "變數："
@@ -131,7 +138,7 @@ write that one. The pairs this keeps coming up for:
 Order them with the one an interviewer more often expects first.
 Rewriting the SAME algorithm is NOT a second technique — a for loop as a while
 loop, or recursion made iterative with an explicit stack. The test: would the
-**Intuition** line be a different sentence? If not, it is one solution.
+**Intuition** box be different? If not, it is one solution.
 
 Each solution uses EXACTLY this shape:
 
@@ -139,34 +146,60 @@ Each solution uses EXACTLY this shape:
 
 \`Time O(...) · Space O(...)\`
 
-**Intuition**: one or two sentences — what you would notice in the first thirty
-seconds and say out loud. Name the data structure or technique it points to. This
-line and the solution title are where the technical terms live.
+**Intuition**:
+- **Where brute force gets stuck:** <what the obvious way does, its complexity, and why that is too slow for these constraints>
+- **The question you keep asking:** <the one question the algorithm asks again and again>
+- **Why <data structure / technique>:** <what it does fast that answers that question, with its cost>
+- **Why not something else:** <the next most likely choice or two, and what breaks with each>
+(Four bullets, exactly these labels, one or two plain sentences each. This box is
+where the technical terms and the complexities live. For the brute-force solution
+itself, write ONE bullet instead: "- **The most direct idea:** <...>".)
 
 **Say it like this:**
-1. **<what you do>** — *<why>*
-2. **<what you do>** — *<why>*
-3. **<what you do>** — *<why>*
+1. **<what you do>** — *because <why>*
+2. ⭐ **<the core data structure: what it holds>** — *because <what question it answers fast>*
+3. **<what you do>** — *because <why>*
 (3-5 steps. This is a script to speak, not prose to read. For every solution
 after the first, the last step says what it gives up against the one above it,
 in the words you would use to reject it out loud.)
+**Careful:** <one optional line for the edge case or tie-break that is easy to get wrong>
 
 SAY-IT STEPS — exact shape and tone:
-- Every step is ONE line: the action in **bold**, then " — ", then the reason in *italics*.
-  Nothing else on the line, no bold or italics anywhere else in the step.
+- Every step is ONE line: the action in **bold**, then " — ", then the reason in *italics*
+  starting with "because". Nothing else on the line, no bold or italics anywhere else.
 - The reason says WHY the step is needed or correct (the thing that makes it work),
   never the action said again in other words.
+- Order the steps as a story: what you walk over → the core data structure → how it
+  changes → when you record or return the answer.
+- The step that introduces the core data structure (or the core move, if there is no
+  structure) starts with ⭐. Exactly one ⭐ per solution. Its bold part says in plain
+  words what the structure holds; its reason says what question it answers fast.
+- One action per step. Never two things joined in one step.
+- Edge cases and tie-breaks (the order of equal keys, an empty input) are NOT steps.
+  Put the one worth saying in the "**Careful:**" line after the list, or leave it out.
 - Talk like you are explaining at a whiteboard to a friend: plain, short, spoken.
   - One idea per sentence. The action is about 5-15 words, the reason about 5-15 words.
   - Concrete words from the problem (water level, cell, the tallest building), not
-    abstract ones (cost, node weight, optimal value).
+    abstract ones (cost, node weight, optimal value, event, key point).
   - No written-style words. In Chinese never use 該、其、定義為、性質成立、最佳值.
   - Keep technical terms out of the steps. If one is needed, put the plain meaning first
     and the term after it in brackets: "toss the old ones later (lazy deletion)".
-- Example (Swim in Rising Water), in this tone:
-  1. **A path works once the water covers its tallest cell** — *you can only swim over cells under water*
-  2. **Always step to the lowest cell you can reach** — *so the first time you reach a cell, the water was as low as it can be*
-  3. **Return when you reach the bottom-right** — *the first time there is the lowest water level*
+- Example (The Skyline Problem), in this shape and tone:
+
+  **Intuition**:
+  - **Where brute force gets stuck:** check every building at every edge → O(n²), about 200 million checks at n = 10⁴, too slow.
+  - **The question you keep asking:** "of the buildings still standing, which is the tallest?" — at every stop.
+  - **Why a heap:** buildings keep arriving and the tallest keeps leaving; a heap adds one in O(log n) and shows the tallest in O(1).
+  - **Why not something else:** one variable forgets the second tallest once the tallest ends; a sorted array costs O(n) per insert.
+
+  **Say it like this:**
+  1. **Sweep left to right, stopping only at building edges** — *because the outline only changes there*
+  2. ⭐ **A max-heap holds the buildings still standing, by height** — *because at every stop you ask who is tallest, and the top answers it*
+  3. **At a building's left edge, push it** — *because it starts blocking the view here*
+  4. **Pop the top while it has already ended** — *because only the top sets the height; the old ones below can wait (lazy deletion)*
+  5. **Record the top's height when it differs from the last one** — *because the same height is the same segment*
+
+  **Careful:** at the same x, handle starts first and taller first, or you get a fake corner.
 
 > **Time O(...) · Space O(...)**: one plain sentence tying each bound to what the
 > algorithm actually does.

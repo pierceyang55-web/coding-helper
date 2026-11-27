@@ -52,28 +52,59 @@ function addClass(node: HastNode, name: string) {
 }
 
 /**
- * Tags the parts of each solution the page colours: the Intuition line (dimmed)
- * and the list right after "Say it like this" (bold action red, italic reason
- * yellow). Runs after sanitize so the classes it adds are kept.
+ * Tags the parts of each solution the page colours. Runs after sanitize so the
+ * classes it adds are kept.
+ * - The Intuition label and its bullet list go into one blue box.
+ * - The list after "Say it like this": bold action red, italic reason yellow,
+ *   and the ⭐ step (the core data structure) gets a faint red background.
+ * - The "Careful" line is orange.
  */
 function rehypeSolutionParts() {
   function walk(parent: HastNode) {
+    const kept: HastNode[] = [];
+    let intuitionBox: HastNode | null = null;
     let stepsNext = false;
-    for (const child of parent.children ?? []) {
-      if (child.type !== 'element') continue;
 
-      // The list straight after the "Say it like this" label holds the steps
-      if (stepsNext && child.tagName === 'ol') addClass(child, 'say-steps');
+    for (const child of parent.children ?? []) {
+      if (child.type !== 'element') {
+        kept.push(child);
+        continue;
+      }
+
+      // The bullet list right after the Intuition label joins its box
+      if (intuitionBox && child.tagName === 'ul') {
+        intuitionBox.children?.push(child);
+        intuitionBox = null;
+        continue;
+      }
+      intuitionBox = null;
+
+      // The list right after the "Say it like this" label holds the steps
+      if (stepsNext && child.tagName === 'ol') {
+        addClass(child, 'say-steps');
+        for (const item of child.children ?? []) {
+          if (item.type === 'element' && textOf(item).trim().startsWith('⭐')) addClass(item, 'key');
+        }
+      }
       stepsNext = false;
 
       if (child.tagName === 'p') {
         const text = textOf(child).trim();
-        if (text.startsWith('Intuition') || text.startsWith('直覺')) addClass(child, 'intuition');
+
+        // Wrap the Intuition label in a box; the list after it is added above
+        if (text.startsWith('Intuition') || text.startsWith('直覺')) {
+          intuitionBox = { type: 'element', tagName: 'div', properties: { className: ['intuition'] }, children: [child] };
+          kept.push(intuitionBox);
+          continue;
+        }
         if (text.startsWith('Say it like this') || text.startsWith('面試這樣講')) stepsNext = true;
+        if (text.startsWith('Careful') || text.startsWith('小心')) addClass(child, 'careful');
       }
 
       walk(child);
+      kept.push(child);
     }
+    parent.children = kept;
   }
   return (tree: HastNode) => walk(tree);
 }
