@@ -297,7 +297,7 @@ ${INTERVIEW_FORMAT(language)}`,
 export const MODE_ORDER: Mode[] = ['medium', 'fine'];
 
 /** The tab shown when a new submission arrives. */
-export const DEFAULT_MODE: Mode = 'medium';
+export const DEFAULT_MODE: Mode = 'fine';
 
 /** USD per million tokens, matching the model each mode uses. */
 const PRICES: Record<string, { input: number; output: number }> = {

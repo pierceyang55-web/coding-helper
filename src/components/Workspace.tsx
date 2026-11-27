@@ -424,8 +424,7 @@ export default function Workspace({ userId, email }: Props) {
           if (updErr) throw updErr;
 
           // Every existing answer was written without these pages, so it is
-          // stale. Clear them all; the one you pressed re-runs now and the
-          // other goes back to offering its button.
+          // stale. Clear them all; the one you pressed and Fine re-run now.
           const { error: resetErr } = await supabase
             .from('results')
             .update({
@@ -448,10 +447,13 @@ export default function Workspace({ userId, email }: Props) {
             )
           );
           setResultsBySub((prev) => ({ ...prev, [appendTo]: {} }));
-          setActiveMode(mode);
+          // Always open on the Fine tab after a submit.
+          setActiveMode('fine');
           setUploading(false);
 
           kick(appendTo, mode);
+          // Fine always runs on submit, whichever button was pressed.
+          if (mode !== 'fine') kick(appendTo, 'fine');
           return;
         }
 
@@ -478,8 +480,7 @@ export default function Workspace({ userId, email }: Props) {
         });
         if (subErr) throw subErr;
 
-        // A row per mode. The one you pressed starts now; the other sits
-        // queued on its tab with its price on it, for whenever you want it.
+        // A row per mode. The one you pressed and Fine start now.
         const { error: resErr } = await supabase.from('results').insert(
           MODE_ORDER.map((m) => ({ submission_id: id, user_id: userId, mode: m }))
         );
@@ -488,10 +489,13 @@ export default function Workspace({ userId, email }: Props) {
         // Optimistic — realtime will confirm a beat later.
         setSubmissions((prev) => [submission, ...prev]);
         setActiveId(id);
-        setActiveMode(mode);
+        // Always open on the Fine tab after a submit.
+        setActiveMode('fine');
         setUploading(false);
 
         kick(id, mode);
+        // Fine always runs on submit, whichever button was pressed.
+        if (mode !== 'fine') kick(id, 'fine');
       } catch (err) {
         setUploading(false);
         setUploadError(err instanceof Error ? err.message : 'Upload failed');
