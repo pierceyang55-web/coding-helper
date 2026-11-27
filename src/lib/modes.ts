@@ -238,10 +238,18 @@ Python grouping and counting:
         # Register every letter, even one with no edges
         indegree[ch] += 0
 
+No zip:
+- NEVER use \`zip\` in Python code. Walk the sequences with an index instead:
+
+        # Compare each adjacent pair of words
+        for i in range(len(words) - 1):
+            first = words[i]
+            second = words[i + 1]
+
 - The code must run as written. No pseudocode, no elisions.
 - Before answering, reread every code block and fix any helper that is called once
   without needing to be one, any non-trivial logic with no comment, any
-  comment in the wrong place, any conditional expression, and any setdefault or
+  comment in the wrong place, any conditional expression, any zip, and any setdefault or
   .get(key, default) that a defaultdict should replace.
 
 HTML RULES — get these exactly right or the page renders as literal text:
