@@ -114,6 +114,21 @@ body {
   @apply text-emerald-300;
 }
 
+/* Intuition is context, not the script: dim it. */
+.prose-helper p.intuition,
+.prose-helper p.intuition strong {
+  @apply text-ink-400;
+}
+
+/* The steps to say out loud: the action in red, the reason in yellow. */
+.prose-helper ol.say-steps strong {
+  color: #f87171;
+}
+.prose-helper ol.say-steps em {
+  color: #facc15;
+  font-style: normal;
+}
+
 /* Folded code and derivations — four solutions fully expanded is unreadable,
    so each one opens on demand. */
 .prose-helper details {

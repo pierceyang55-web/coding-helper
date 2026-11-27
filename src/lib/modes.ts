@@ -140,15 +140,33 @@ Each solution uses EXACTLY this shape:
 \`Time O(...) · Space O(...)\`
 
 **Intuition**: one or two sentences — what you would notice in the first thirty
-seconds and say out loud. Name the data structure or technique it points to.
+seconds and say out loud. Name the data structure or technique it points to. This
+line and the solution title are where the technical terms live.
 
 **Say it like this:**
-1. <one line>
-2. <one line>
-3. <one line>
+1. **<what you do>** — *<why>*
+2. **<what you do>** — *<why>*
+3. **<what you do>** — *<why>*
 (3-5 steps. This is a script to speak, not prose to read. For every solution
 after the first, the last step says what it gives up against the one above it,
 in the words you would use to reject it out loud.)
+
+SAY-IT STEPS — exact shape and tone:
+- Every step is ONE line: the action in **bold**, then " — ", then the reason in *italics*.
+  Nothing else on the line, no bold or italics anywhere else in the step.
+- The reason says WHY the step is needed or correct (the thing that makes it work),
+  never the action said again in other words.
+- Talk like you are explaining at a whiteboard to a friend: plain, short, spoken.
+  - One idea per sentence. The action is about 5-15 words, the reason about 5-15 words.
+  - Concrete words from the problem (water level, cell, the tallest building), not
+    abstract ones (cost, node weight, optimal value).
+  - No written-style words. In Chinese never use 該、其、定義為、性質成立、最佳值.
+  - Keep technical terms out of the steps. If one is needed, put the plain meaning first
+    and the term after it in brackets: "toss the old ones later (lazy deletion)".
+- Example (Swim in Rising Water), in this tone:
+  1. **A path works once the water covers its tallest cell** — *you can only swim over cells under water*
+  2. **Always step to the lowest cell you can reach** — *so the first time you reach a cell, the water was as low as it can be*
+  3. **Return when you reach the bottom-right** — *the first time there is the lowest water level*
 
 > **Time O(...) · Space O(...)**: one plain sentence tying each bound to what the
 > algorithm actually does.

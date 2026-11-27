@@ -30,6 +30,54 @@ const schema = {
   },
 };
 
+interface HastNode {
+  type: string;
+  tagName?: string;
+  value?: string;
+  properties?: Record<string, unknown>;
+  children?: HastNode[];
+}
+
+function textOf(node: HastNode): string {
+  if (node.type === 'text') return node.value ?? '';
+  let text = '';
+  for (const child of node.children ?? []) {
+    text += textOf(child);
+  }
+  return text;
+}
+
+function addClass(node: HastNode, name: string) {
+  node.properties = { ...node.properties, className: [name] };
+}
+
+/**
+ * Tags the parts of each solution the page colours: the Intuition line (dimmed)
+ * and the list right after "Say it like this" (bold action red, italic reason
+ * yellow). Runs after sanitize so the classes it adds are kept.
+ */
+function rehypeSolutionParts() {
+  function walk(parent: HastNode) {
+    let stepsNext = false;
+    for (const child of parent.children ?? []) {
+      if (child.type !== 'element') continue;
+
+      // The list straight after the "Say it like this" label holds the steps
+      if (stepsNext && child.tagName === 'ol') addClass(child, 'say-steps');
+      stepsNext = false;
+
+      if (child.tagName === 'p') {
+        const text = textOf(child).trim();
+        if (text.startsWith('Intuition') || text.startsWith('直覺')) addClass(child, 'intuition');
+        if (text.startsWith('Say it like this') || text.startsWith('面試這樣講')) stepsNext = true;
+      }
+
+      walk(child);
+    }
+  }
+  return (tree: HastNode) => walk(tree);
+}
+
 function CodeBlock({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLPreElement>(null);
   const [copied, setCopied] = useState(false);
@@ -66,6 +114,7 @@ export default function Markdown({ children }: { children: string }) {
         rehypePlugins={[
           rehypeRaw,
           [rehypeSanitize, schema],
+          rehypeSolutionParts,
           [rehypeHighlight, { detect: true, ignoreMissing: true }],
         ]}
         components={{
