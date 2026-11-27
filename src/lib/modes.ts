@@ -238,6 +238,14 @@ Python grouping and counting:
         # Register every letter, even one with no edges
         indegree[ch] += 0
 
+Readable unpacked names:
+- Every value popped from a heap, queue or stack (and every tuple unpacked in a loop)
+  gets a name that says what it is: \`cost, r, c = heappop(heap)\`, not \`t, r, c\`.
+  Only \`r\` / \`c\` (row / col) and \`i\` / \`j\` (indexes) may be one letter.
+
+        # Cheapest path so far: (max height on the path, row, col)
+        max_height, r, c = heappop(heap)
+
 No zip:
 - NEVER use \`zip\` in Python code. Walk the sequences with an index instead:
 
@@ -249,7 +257,8 @@ No zip:
 - The code must run as written. No pseudocode, no elisions.
 - Before answering, reread every code block and fix any helper that is called once
   without needing to be one, any non-trivial logic with no comment, any
-  comment in the wrong place, any conditional expression, any zip, and any setdefault or
+  comment in the wrong place, any conditional expression, any zip, any one-letter name popped from a heap
+  or queue other than r / c / i / j, and any setdefault or
   .get(key, default) that a defaultdict should replace.
 
 HTML RULES — get these exactly right or the page renders as literal text:
