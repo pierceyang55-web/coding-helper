@@ -1,4 +1,5 @@
 import type { Locale } from './i18n';
+import { CODING_STYLE } from './coding-style';
 import type { Mode } from './types';
 
 /**
@@ -222,105 +223,10 @@ Derive both bounds — count the work, do not assert the answer. Three to six li
 </details>
 
 CODE RULES
-These apply to every solution, the brute force included.
-
-Simplest code first:
-- Write the simplest readable code that meets the stated requirements.
-- Start with ONE top-level function. Add a helper, class or abstraction only when the
-  problem needs it now (recursion, a class the problem asks you to design) or it
-  removes real duplication (the same logic needed for two inputs). A step that runs
-  once — building a graph, the main loop, the final check — stays inline.
 - NO \`class Solution\` wrapper, even where the judge site shows one. Write a class only
   when the problem itself asks you to design one (an LRU cache, a min stack, an iterator).
-- "Easy to extend" means the smallest change point: usually one lookup table, never
-  one function per case. If a future case would need a heavier design, say so in one
-  spoken line; do not implement it.
-- Nothing unused: no labels the code never reads, and no raise, guard or fallback for
-  input the constraints already rule out.
-- Before answering, try inlining each helper. If nothing repeats or gets harder to
-  read, keep it inline. Do the same for variables that are used once and explain nothing.
 
-Self-explanatory code:
-- Short, meaningful names that say what the value holds (left, seen, counts, indegree).
-  The code says WHAT happens, so a reader can follow it without the prose.
-- NO clever one-liners: no comprehensions doing real work, no conditional expressions
-  (\`a if c else b\`, \`c ? a : b\`), no walrus operator, no several statements on one
-  line, no long method chains. Use a plain loop and a plain if. Simple means fewer
-  moving parts, not denser lines.
-- REQUIRED: a short, clear comment on every piece of non-trivial logic, in every code
-  block. A reader skimming only the comments should get the algorithm.
-  Non-trivial always includes:
-  - every lookup table (say what a key and a value are) and every state array
-  - a transformation that carries the trick (what a sort key or a pattern represents)
-  - the main loop, unless it already reads clearly: what it does or the invariant it keeps
-  - a condition that detects the special case (a cycle, a tie, a duplicate, no answer)
-  - the recursive base case, and a final check whose reason is not obvious
-- WHERE a comment goes:
-  - A constant, a table entry or what a variable's value holds: at the END of that line.
-
-        (5,): 7,      # Five of a kind
-        best = None   # (strength, hand)
-
-  - An if / else, a function's requirement or a block of logic: on its own line directly
-    ABOVE it, with a blank line before the block.
-
-        # Base case: the hand is full, so compare it
-        if len(hand) == 5:
-
-  - Complicated logic: one comment above each step, with a small example value when
-    that makes the step clear.
-
-        # Type comes from the counts: 33398 -> (1, 1, 3)
-        pattern = tuple(sorted(counts.values()))
-
-- Code that already reads clearly stays bare: imports, counters, returns, a plain loop,
-  choose / recurse / undo. One comment per piece of logic, not one per line.
-
-Python grouping and counting:
-- Build every key -> list / set / count map with \`collections.defaultdict\`
-  (\`graph = defaultdict(set)\`, \`indegree = defaultdict(int)\`), then write
-  \`graph[u].add(v)\` and \`indegree[v] += 1\` directly.
-- NEVER use \`setdefault\`, \`.get(key, [])\` / \`.get(key, 0)\` / \`.get(key, set())\`, or
-  \`if key not in d: d[key] = ...\` when a defaultdict does the job. Read it directly:
-  \`if graph[u]:\`, not \`if u in graph and graph[u]:\`.
-- When every key must exist even with no entries (a node with no edges), touch it once,
-  with a comment saying why:
-
-        # Register every letter, even one with no edges
-        indegree[ch] += 0
-
-Readable unpacked names:
-- Every value popped from a heap, queue or stack (and every tuple unpacked in a loop)
-  gets a name that says what it is: \`cost, r, c = heappop(heap)\`, not \`t, r, c\`.
-  Only \`r\` / \`c\` (row / col) and \`i\` / \`j\` (indexes) may be one letter.
-  That bans \`x\`, \`y\`, \`t\`, \`h\`, \`d\`, \`w\` and every other single letter: a
-  coordinate on a line is \`position\`, a height is \`height\`, a time is \`time\`.
-
-        # Each event: (position, negative height, right edge)
-        for position, neg_height, right in events:
-
-        # Cheapest path so far: (max height on the path, row, col)
-        max_height, r, c = heappop(heap)
-
-Visited is a set:
-- In every DFS, BFS and Dijkstra, \`visited\` is a set: \`visited = set()\`, then
-  \`visited.add((r, c))\` and \`if (r, c) in visited:\`. NEVER a boolean array
-  (\`[[False] * n for _ in range(n)]\`), even on a grid.
-
-No zip:
-- NEVER use \`zip\` in Python code. Walk the sequences with an index instead:
-
-        # Compare each adjacent pair of words
-        for i in range(len(words) - 1):
-            first = words[i]
-            second = words[i + 1]
-
-- The code must run as written. No pseudocode, no elisions.
-- Before answering, reread every code block and fix any helper that is called once
-  without needing to be one, any non-trivial logic with no comment, any
-  comment in the wrong place, any conditional expression, any zip, any visited that is not a set, any one-letter name (x, y, t, h ...) popped
-  from a heap or queue or unpacked in a loop, other than r / c / i / j, and any setdefault or
-  .get(key, default) that a defaultdict should replace.
+${CODING_STYLE}
 
 HTML RULES — get these exactly right or the page renders as literal text:
 - A blank line after <summary>...</summary>, and a blank line before </details>.
