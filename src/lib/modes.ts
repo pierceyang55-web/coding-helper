@@ -28,6 +28,8 @@ Translate exactly these structural labels, and nothing else structural:
 - "**Why not something else:**"        ->  "**為什麼不是別的：**"
 - "**The most direct idea:**"          ->  "**最直接的想法：**"
 - "**Careful:**"            ->  "**小心：**"
+- "**DP setup:**"           ->  "**DP 四件事：**"
+- "**Definition:**" / "**Recurrence:**" / "**Return:**"  ->  "**定義：**" / "**遞迴式：**" / "**回傳：**"  ("**Base case:**" stays English)
 - the "because" that starts each step's reason  ->  "因為"
 - "<summary>Why this complexity</summary>"  ->  "<summary>為什麼是這個 complexity</summary>"
 - "<summary>See the code</summary>"         ->  "<summary>看 code</summary>"
@@ -164,6 +166,12 @@ itself, write ONE bullet instead: "- **The most direct idea:** <...>".)
 after the first, the last step says what it gives up against the one above it,
 in the words you would use to reject it out loud.)
 **Careful:** <one optional line for the edge case or tie-break that is easy to get wrong>
+
+**DP setup:** (ONLY for a dynamic-programming solution, memo or table; required there)
+- **Definition:** \`dp[i]\` = <what one cell means, in words from the problem>
+- **Recurrence:** \`dp[i] = ...\` <one short reason per term>
+- **Base case:** <the first cells and why, e.g. the empty prefix counts as 1>
+- **Return:** <which cell or sum is the answer>
 
 SAY-IT STEPS — exact shape and tone:
 - Every step is ONE line: the action in **bold**, then " — ", then the reason in *italics*
