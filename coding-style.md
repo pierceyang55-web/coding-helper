@@ -67,27 +67,31 @@ These apply to every solution, the brute force included.
   `indegree[ch] += 0`, with a comment saying why.
 - A queue is `collections.deque` with `popleft()`, never `list.pop(0)`.
 - `visited` is always a set, never a boolean array: `visited.add((i, j))`,
-  `if (i, j) in visited:`. Build a non-empty one as a literal, `visited = {(0, 0)}`;
-  never `set((0, 0))`, which builds `{0}`.
+  `if (i, j) in visited:`. Never `set((0, 0))`, which builds `{0}`, not a set holding the tuple.
 
 ## BFS template
-- `visited` and the `deque` start together, both holding the start state, before the loop.
-- Mark a state visited when it is ADDED to the queue, not when it is popped, so it is
-  queued once. (Dijkstra is the exception: it marks on pop.)
-- For a number of steps, go level by level and check the goal right after popping:
+- `visited = set()` starts empty; the `deque` starts with the start state.
+- Each pop, in this order: check the goal, skip the state if it is already in `visited`,
+  add it to `visited`, then push the neighbours that are not visited yet. Dijkstra marks
+  visited the same way, on pop.
+- For a number of steps, go level by level with `for _ in range(len(queue)):` and
+  `steps += 1` after each level:
 
         # Each state = (row, col, removals_left)
-        visited = {(0, 0, k)}
+        visited = set()
         queue = deque([(0, 0, k)])
         steps = 0
 
         while queue:
-            # One level = every state reachable in exactly `steps` moves
             for _ in range(len(queue)):
                 i, j, removals_left = queue.popleft()
 
                 if i == n - 1 and j == m - 1:
                     return steps
+
+                if (i, j, removals_left) in visited:
+                    continue
+                visited.add((i, j, removals_left))
 
                 for di, dj in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                     ni = i + di
@@ -96,9 +100,7 @@ These apply to every solution, the brute force included.
                     if 0 <= ni < n and 0 <= nj < m:
                         next_removals_left = removals_left - grid[ni][nj]
 
-                        # Mark visited when queued, so each state enters the queue once
                         if next_removals_left >= 0 and (ni, nj, next_removals_left) not in visited:
-                            visited.add((ni, nj, next_removals_left))
                             queue.append((ni, nj, next_removals_left))
             steps += 1
         return -1
