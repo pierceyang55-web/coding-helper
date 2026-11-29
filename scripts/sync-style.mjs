@@ -18,7 +18,7 @@ const ts =
 writeFileSync(join(root, 'src/lib/coding-style.ts'), ts);
 console.log('wrote src/lib/coding-style.ts');
 
-const leetprep = process.env.LEETPREP_DIR ?? join(root, '../REA/leetprep');
+const leetprep = process.env.LEETPREP_DIR ?? join(root, '../leetprep');
 if (existsSync(join(leetprep, 'docs'))) {
   const copy =
     '# Coding style\n\n' +

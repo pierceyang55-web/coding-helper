@@ -4,7 +4,7 @@
     {
       "name": "codinglesson",
       "runtimeExecutable": "python",
-      "runtimeArgs": ["C:/Users/steve/AppData/Local/Temp/claude/C--Users-steve-Desktop-Claude-CodingHelper/c4c5df08-8796-44a4-9024-3085d82e1da9/scratchpad/serve_clean.py", "C:/Users/steve/Desktop/Claude/CodingLesson/public", "5000"],
+      "runtimeArgs": ["C:/Users/steve/AppData/Local/Temp/claude/C--Users-steve-Desktop-Claude-CodingHelper/c4c5df08-8796-44a4-9024-3085d82e1da9/scratchpad/serve_clean.py", "C:/Users/steve/Desktop/StevenLearning/CodingLesson/public", "5000"],
       "port": 5000
     },
     {

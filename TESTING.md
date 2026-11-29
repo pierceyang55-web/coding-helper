@@ -3,7 +3,7 @@
 Six stages. Each one ends with a specific thing you should see — if you don't see it, the
 troubleshooting section at the bottom is indexed by symptom.
 
-Everything below runs from `C:\Users\steve\Desktop\Claude\CodingHelper`.
+Everything below runs from `C:\Users\steve\Desktop\StevenLearning\CodingHelper`.
 
 ---
 
@@ -12,7 +12,7 @@ Everything below runs from `C:\Users\steve\Desktop\Claude\CodingHelper`.
 Open PowerShell in the project folder:
 
 ```powershell
-cd C:\Users\steve\Desktop\Claude\CodingHelper
+cd C:\Users\steve\Desktop\StevenLearning\CodingHelper
 node -v
 ```
 
