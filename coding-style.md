@@ -22,6 +22,19 @@ These apply to every solution, the brute force included.
 - No clever one-liners: no comprehensions doing real work, no conditional expressions
   (`a if c else b`), no walrus operator, no several statements on one line, no tuple-shift
   updates (`a, b = b, a + b`), no long method chains. Use a plain loop and a plain if.
+- When a branch ends with `continue` or `return`, write separate `if` blocks, not
+  `if / elif / else`; the last case is a plain statement:
+
+        # Next letter of name
+        if i < len(name) and name[i] == typed[j]:
+            i += 1
+            continue
+
+        # Long press: same as the previous typed letter
+        if j > 0 and typed[j - 1] == typed[j]:
+            continue
+        return False
+
 - Never use `zip`. Walk the sequences with an index:
 
         # Compare each adjacent pair of words
