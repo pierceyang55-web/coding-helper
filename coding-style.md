@@ -75,6 +75,8 @@ These apply to every solution, the brute force included.
 - A queue is `collections.deque` with `popleft()`, never `list.pop(0)`.
 - `visited` is always a set, never a boolean array: `visited.add((i, j))`,
   `if (i, j) in visited:`. Never `set((0, 0))`, which builds `{0}`, not a set holding the tuple.
+- A DP row or table is a fixed-size array filled by index (`cur = [math.inf] * n`, then
+  `cur[j] = ...`), never an empty list grown with `append`.
 
 ## BFS template
 - `visited = set()` starts empty; the `deque` starts with the start state.
