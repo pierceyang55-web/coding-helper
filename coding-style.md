@@ -40,9 +40,16 @@ These apply to every solution, the brute force included.
         # Each event: (position, negative height, right edge)
         for position, neg_height, right in events:
 
-- Grids, in every grid problem (BFS, DFS, Dijkstra, DP): `n = len(grid)` rows,
-  `m = len(grid[0])` columns, `i` = row, `j` = column, directions `di, dj`, neighbour
-  `ni = i + di` and `nj = j + dj` on their own lines. Never `r / c`, `nr / nc`, `dr / dc`.
+- Every 2D input or table (grid, matrix, board, `points`, a DP table; BFS, DFS, Dijkstra,
+  DP, sweeps): `n = len(grid)` rows, `m = len(grid[0])` columns, each on its own line;
+  loop `i` over rows and `j` over columns; directions `di, dj`, neighbour `ni = i + di` and
+  `nj = j + dj` on their own lines. Never `r / c`, `row / col` as loop indices, `nr / nc`,
+  `dr / dc`, and never `n` for the column count.
+
+        n = len(points)  # rows
+        m = len(points[0])  # columns
+        for i in range(1, n):
+            for j in range(m):
 
 ## Comments
 - A short comment on every piece of non-trivial logic, so a reader skimming only the
