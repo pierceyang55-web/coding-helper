@@ -129,6 +129,42 @@ These apply to every solution, the brute force included.
             steps += 1
         return -1
 
+## Binary search template
+- Names `left = 0`, `right = n - 1`, `ans`, `mid = (left + right) // 2`, `while left <= right`.
+- Compare as `arr[mid] ... target` (`arr[mid]` on the left, never `target ... arr[mid]`). The
+  `if` condition is exactly what the search looks for, so `ans = mid` is always in the `if`
+  branch. `ans` starts at `n` for "first" searches and at `-1` for "last" searches.
+- A comment above each search: first / last, the comparison and an example.
+- The 4 cases:
+
+        # First index > target: [1, 4, 6], target = 4 -> 2
+        if arr[mid] > target:
+            ans = mid
+            right = mid - 1
+        else:
+            left = mid + 1
+
+        # First index >= target: [1, 4, 6], target = 4 -> 1
+        if arr[mid] >= target:
+            ans = mid
+            right = mid - 1
+        else:
+            left = mid + 1
+
+        # Last index <= target: [1, 4, 6], target = 4 -> 1
+        if arr[mid] <= target:
+            ans = mid
+            left = mid + 1
+        else:
+            right = mid - 1
+
+        # Last index < target: [1, 4, 6], target = 4 -> 0
+        if arr[mid] < target:
+            ans = mid
+            left = mid + 1
+        else:
+            right = mid - 1
+
 ## Before answering
 The code must run as written: no pseudocode, no elisions. Reread every code block against
 every section above and fix what breaks a rule.
