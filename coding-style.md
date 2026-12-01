@@ -65,6 +65,8 @@ These apply to every solution, the brute force included.
             for j in range(m):
 
 ## Comments
+- Every comment is in English, never Chinese, whatever language the prose around the
+  code uses. When the user's own code has a Chinese comment, translate it to English.
 - A short comment on every piece of non-trivial logic, so a reader skimming only the
   comments gets the algorithm: every lookup table (what a key and a value are), the
   transformation that carries the trick, the main loop's invariant, the condition that

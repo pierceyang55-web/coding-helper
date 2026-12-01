@@ -42,9 +42,8 @@ Keep every one of the following in English — never translate them:
   pointers, DFS, BFS, memoization, prefix sum, binary search, backtracking, union-find,
   topological sort, heap, trie, segment tree, and so on.
 - Complexity notation and its vocabulary: O(n log n), amortised O(1), time limit exceeded.
-- All code and identifiers. The comments inside code blocks are the exception: write
-  those in Traditional Chinese, keeping identifiers and every technical term English
-  (indegree, node, edge, cycle, queue, visited, pattern).
+- All code and identifiers, and every comment inside code blocks (comments are English
+  only, never Chinese).
 - Anything quoted from the photo: constraints, example input/output, function signatures,
   and variable names such as s or nums.
 - Standard interview vocabulary: edge case, invariant, brute force, in-place, overflow,
