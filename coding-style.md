@@ -44,6 +44,11 @@ These apply to every solution, the brute force included.
 
 ## Names
 - Short names that say what the value holds: `left`, `seen`, `counts`, `indegree`.
+- A dict (map) is named `keyToValue`, so the name says what it maps from and to:
+  `songIdToName`, `songIdToListeners` (value is a set, so plural), `userIdToRecentSongIds`,
+  `wordToCount`. Never a bare plural like `names`, `listeners` or `recentByUser`: it reads
+  like a list and hides the key. snake_case code uses the same shape: `song_id_to_name`.
+  A list of items is `xxxList` or a plain plural of what it holds (`songIds`).
 - Every value popped from a heap, queue or stack, and every tuple unpacked in a loop, gets
   a real name: `cost, i, j = heappop(heap)`, not `t, i, j`.
 - The only one-letter names are the grid / index names below (`i`, `j`, `n`, `m`). No
