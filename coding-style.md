@@ -12,6 +12,10 @@ These apply to every solution, the brute force included.
   needs it now (recursion, a class the problem asks you to design) or it removes real
   duplication. A step that runs once (building a graph, the main loop, the final check)
   stays inline. Before answering, try inlining each helper and each variable used once.
+- A recursive helper (`dfs`, backtracking) is a nested function inside the method, not a
+  separate method or a top-level function: it reads the outer `graph` / `grid` / tables
+  directly, so only the values that change per call are parameters
+  (`def dfs(currency, target, value, visited):`, not `self.dfs(graph, ...)`).
 - "Easy to extend" means the smallest change point: usually one lookup table, never one
   function per case.
 - Nothing unused, and nothing checked twice: no labels the code never reads, no guard for
