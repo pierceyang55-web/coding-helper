@@ -53,6 +53,11 @@ These apply to every solution, the brute force included.
   `wordToCount`. Never a bare plural like `names`, `listeners` or `recentByUser`: it reads
   like a list and hides the key. snake_case code uses the same shape: `song_id_to_name`.
   A list of items is `xxxList` or a plain plural of what it holds (`songIds`).
+- A heap is named for what it holds plus `Heap`: `freeRoomHeap`, `busyRoomHeap` (trailing
+  comment says the entry shape: `# (endTime, room)`). Never a bare `minHeap` / `maxHeap`
+  when there are two heaps, and never just `freeRooms`, which reads like a plain list.
+  `heapq` is always a min-heap, so no `min` in the name; a max-heap stored as negatives
+  says so: `negCountHeap`. One heap whose job is obvious (Top K) may be just `heap`.
 - Every value popped from a heap, queue or stack, and every tuple unpacked in a loop, gets
   a real name: `cost, i, j = heappop(heap)`, not `t, i, j`.
 - The only one-letter names are the grid / index names below (`i`, `j`, `n`, `m`). No
