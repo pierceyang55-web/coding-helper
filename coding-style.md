@@ -39,12 +39,33 @@ These apply to every solution, the brute force included.
             continue
         return False
 
+- Cases that do not exit (one of `==` / `>` / `<` runs, then the loop goes on) use
+  `if / elif / else`, with no `continue` added just to flatten them, and a `# Case N:`
+  comment above every branch; the `else` comment states its condition:
+
+        # Case 1: same max on both sides -> pairs across the edge are new good paths
+        if maxValue[rootA] == maxValue[rootB]:
+            goodPathCount += maxCount[rootA] * maxCount[rootB]
+        # Case 2: A has the bigger max -> B joins A
+        elif maxValue[rootA] > maxValue[rootB]:
+            parent[rootB] = rootA
+        # Case 3: maxValue[rootA] < maxValue[rootB] -> A joins B
+        else:
+            parent[rootA] = rootB
+
 - Never use `zip`. Walk the sequences with an index:
 
         # Compare each adjacent pair of words
         for i in range(len(words) - 1):
             first = words[i]
             second = words[i + 1]
+
+- Data whose shape says what it means, over a packing trick: intervals are a list of
+  `(start, end)` pairs, not one flat list where even index = start and odd index = end.
+  More lines are fine when every step can be said in plain words ("find the overlapping
+  intervals, merge them").
+- Give a tested condition a name when the expression alone hides its meaning:
+  `leftIsInsideInterval = startIndex % 2 == 1`, then `if leftIsInsideInterval:`.
 
 ## Names
 - Short names that say what the value holds: `left`, `seen`, `counts`, `indegree`.
