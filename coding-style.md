@@ -6,6 +6,23 @@ Edit only this file in the CodingHelper repo, then run `npm run sync-style`
 
 These apply to every solution, the brute force included.
 
+## Google Python style (user, 2026-12-11)
+- Python follows the Google Python Style Guide: `snake_case` for variables, functions,
+  helpers and their parameters (`reversed_word`, `can_fit`, `word_to_count`), `CapWords`
+  for classes, `CONSTANT_CASE` for module-level constants.
+- Names the problem fixes stay exactly as given, so the code still runs on LeetCode: the
+  method (`placeWordInCrossword`), its parameters (`targetSeconds`), and a design class's
+  methods (`getRecent`). Everything you name yourself is `snake_case`.
+- The main method gets a Google docstring: one summary line, a blank line, then the idea
+  in a few lines, `Args:` / `Returns:` when they add something, and the complexity.
+  A nested helper gets type hints and a one-line docstring:
+
+        def can_fit(slot: List[str], candidate: str) -> bool:
+            """Returns True if every letter already in slot matches candidate."""
+
+- Lines stay within 80 characters where it does not hurt readability.
+- Java keeps Java naming (`camelCase` variables and methods).
+
 ## Simplest code first
 - Write the simplest readable code that meets the stated requirements.
 - Start with ONE top-level function. Add a helper or abstraction only when the problem
@@ -29,12 +46,12 @@ These apply to every solution, the brute force included.
 - When a branch ends with `continue` or `return`, write separate `if` blocks, not
   `if / elif / else`; the last case is a plain statement:
 
-        # Next letter of name
+        # Next letter of name.
         if i < len(name) and name[i] == typed[j]:
             i += 1
             continue
 
-        # Long press: same as the previous typed letter
+        # Long press: same as the previous typed letter.
         if j > 0 and typed[j - 1] == typed[j]:
             continue
         return False
@@ -43,19 +60,19 @@ These apply to every solution, the brute force included.
   `if / elif / else`, with no `continue` added just to flatten them, and a `# Case N:`
   comment above every branch; the `else` comment states its condition:
 
-        # Case 1: same max on both sides -> pairs across the edge are new good paths
-        if maxValue[rootA] == maxValue[rootB]:
-            goodPathCount += maxCount[rootA] * maxCount[rootB]
-        # Case 2: A has the bigger max -> B joins A
-        elif maxValue[rootA] > maxValue[rootB]:
-            parent[rootB] = rootA
-        # Case 3: maxValue[rootA] < maxValue[rootB] -> A joins B
+        # Case 1: same max on both sides, so pairs across the edge are new good paths.
+        if max_value[root_a] == max_value[root_b]:
+            good_path_count += max_count[root_a] * max_count[root_b]
+        # Case 2: A has the bigger max, so B joins A.
+        elif max_value[root_a] > max_value[root_b]:
+            parent[root_b] = root_a
+        # Case 3: max_value[root_a] < max_value[root_b], so A joins B.
         else:
-            parent[rootA] = rootB
+            parent[root_a] = root_b
 
 - Never use `zip`. Walk the sequences with an index:
 
-        # Compare each adjacent pair of words
+        # Compare each adjacent pair of words.
         for i in range(len(words) - 1):
             first = words[i]
             second = words[i + 1]
@@ -65,27 +82,31 @@ These apply to every solution, the brute force included.
   More lines are fine when every step can be said in plain words ("find the overlapping
   intervals, merge them").
 - Give a tested condition a name when the expression alone hides its meaning:
-  `leftIsInsideInterval = startIndex % 2 == 1`, then `if leftIsInsideInterval:`.
+  `left_is_inside_interval = start_index % 2 == 1`, then `if left_is_inside_interval:`.
 
 ## Names
 - Short names that say what the value holds: `left`, `seen`, `counts`, `indegree`.
-- A dict (map) is named `keyToValue`, so the name says what it maps from and to:
-  `songIdToName`, `songIdToListeners` (value is a set, so plural), `userIdToRecentSongIds`,
-  `wordToCount`. Never a bare plural like `names`, `listeners` or `recentByUser`: it reads
-  like a list and hides the key. snake_case code uses the same shape: `song_id_to_name`.
-  A list of items is `xxxList` or a plain plural of what it holds (`songIds`).
-- A heap is named for what it holds plus `Heap`: `freeRoomHeap`, `busyRoomHeap` (trailing
-  comment says the entry shape: `# (endTime, room)`). Never a bare `minHeap` / `maxHeap`
-  when there are two heaps, and never just `freeRooms`, which reads like a plain list.
-  `heapq` is always a min-heap, so no `min` in the name; a max-heap stored as negatives
-  says so: `negCountHeap`. One heap whose job is obvious (Top K) may be just `heap`.
+- A dict (map) is named `key_to_value`, so the name says what it maps from and to:
+  `song_id_to_name`, `song_id_to_listeners` (value is a set, so plural),
+  `user_id_to_recent_song_ids`, `word_to_count`. Never a bare plural like `names`,
+  `listeners` or `recent_by_user`: it reads like a list and hides the key. (Java:
+  `songIdToName`.)
+- A list of items is `xxx_list` or a plain plural of what it holds (`song_ids`). No
+  abbreviations like `tmp`, `hist`, `ans` for a built list (`ans` is only the binary
+  search answer index).
+- A heap is named for what it holds plus `heap`: `free_room_heap`, `busy_room_heap`
+  (trailing comment says the entry shape: `# (end_time, room)`). Never a bare `min_heap` /
+  `max_heap` when there are two heaps, and never just `free_rooms`, which reads like a
+  plain list. `heapq` is always a min-heap, so no `min` in the name; a max-heap stored as
+  negatives says so: `neg_count_heap`. One heap whose job is obvious (Top K) may be just
+  `heap`.
 - Every value popped from a heap, queue or stack, and every tuple unpacked in a loop, gets
   a real name: `cost, i, j = heappop(heap)`, not `t, i, j`.
 - The only one-letter names are the grid / index names below (`i`, `j`, `n`, `m`). No
   `x`, `y`, `t`, `h`, `d`, `w`, `r`, `c`: a coordinate on a line is `position`, a height
   is `height`, a time is `time`.
 
-        # Each event: (position, negative height, right edge)
+        # Each event: (position, negative height, right edge).
         for position, neg_height, right in events:
 
 - Every 2D input or table (grid, matrix, board, `points`, a DP table; BFS, DFS, Dijkstra,
@@ -102,6 +123,8 @@ These apply to every solution, the brute force included.
 ## Comments
 - Every comment is in English, never Chinese, whatever language the prose around the
   code uses. When the user's own code has a Chinese comment, translate it to English.
+- Google style: a comment on its own line is a sentence, starting with a capital letter
+  and ending with a period. A trailing comment (end of a line) may be a short phrase.
 - A short comment on every piece of non-trivial logic, so a reader skimming only the
   comments gets the algorithm: every lookup table (what a key and a value are), the
   transformation that carries the trick, the main loop's invariant, the condition that
@@ -111,7 +134,7 @@ These apply to every solution, the brute force included.
   before the block.
 - Complicated logic: one comment above each step, with a small example value.
 
-        # Type comes from the counts: 33398 -> (1, 1, 3)
+        # The type comes from the counts: 33398 -> (1, 1, 3).
         pattern = tuple(sorted(counts.values()))
 
 - Code that already reads clearly stays bare: imports, counters, returns, a plain loop.
@@ -138,7 +161,7 @@ These apply to every solution, the brute force included.
 - For a number of steps, go level by level with `for _ in range(len(queue)):` and
   `steps += 1` after each level:
 
-        # Each state = (row, col, removals_left)
+        # Each state = (row, col, removals_left).
         visited = set()
         queue = deque([(0, 0, k)])
         steps = 0
